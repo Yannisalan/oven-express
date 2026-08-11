@@ -1,0 +1,91 @@
+:root {
+  --flame: #e8542a;
+  --charcoal: #201512;
+  --gold: #f4a900;
+  --bg: #f4efe9;
+  --border: #e3d7c9;
+  --muted: #7a6a63;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--charcoal); }
+
+.admin-header { background: var(--charcoal); color: #fff; position: sticky; top: 0; z-index: 10; }
+.admin-header-inner {
+  max-width: 1100px; margin: 0 auto; padding: 14px 20px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.admin-brand { font-weight: 700; font-size: 1.1rem; }
+.admin-brand span { color: var(--gold); font-weight: 400; font-size: 0.85rem; margin-left: 8px; }
+.admin-controls { display: flex; align-items: center; gap: 10px; margin-left: auto; flex-wrap: wrap; }
+.admin-controls select {
+  padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08); color: #fff; font-size: 0.85rem;
+}
+.icon-btn {
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff;
+  border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; cursor: pointer;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.2); }
+.conn-status { font-size: 0.75rem; color: #b8ffb8; }
+.conn-status.offline { color: #ff9a9a; }
+
+.admin-main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+
+.orders-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+
+.order-card {
+  background: #fff; border-radius: 12px; border: 1px solid var(--border);
+  padding: 16px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  border-left: 6px solid var(--muted);
+}
+.order-card.status-New { border-left-color: var(--flame); animation: pulse 1.6s ease-in-out 2; }
+.order-card.status-Accepted { border-left-color: #2f80c4; }
+.order-card.status-Preparing { border-left-color: var(--gold); }
+.order-card.status-Ready { border-left-color: #2e8b3d; }
+.order-card.status-Completed { border-left-color: #9a9a9a; opacity: 0.75; }
+.order-card.status-Cancelled { border-left-color: #b3261e; opacity: 0.6; }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+  50% { box-shadow: 0 0 0 4px rgba(232,84,42,0.35); }
+}
+
+.order-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.order-number { font-weight: 700; font-size: 1.05rem; }
+.order-time { font-size: 0.75rem; color: var(--muted); }
+.order-status-badge {
+  font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: var(--bg); color: var(--charcoal);
+}
+
+.order-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+.order-meta strong { color: var(--charcoal); }
+
+.order-items { list-style: none; margin: 0 0 10px; padding: 0; font-size: 0.85rem; }
+.order-items li { display: flex; justify-content: space-between; padding: 2px 0; }
+
+.order-total { display: flex; justify-content: space-between; font-weight: 700; border-top: 1px dashed var(--border); padding-top: 8px; margin-bottom: 10px; }
+.order-notes { font-size: 0.8rem; background: var(--bg); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+.order-payment { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+
+.order-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.status-btn {
+  flex: 1; min-width: 80px; border: 1px solid var(--border); background: #fff;
+  border-radius: 8px; padding: 7px 8px; font-size: 0.78rem; cursor: pointer;
+}
+.status-btn:hover { background: var(--bg); }
+.status-btn.danger { color: #b3261e; }
+
+.empty-state { text-align: center; color: var(--muted); padding: 60px 20px; grid-column: 1 / -1; }
+
+/* Toasts */
+.toast-host { position: fixed; top: 16px; right: 16px; z-index: 200; display: flex; flex-direction: column; gap: 10px; }
+.toast {
+  background: var(--charcoal); color: #fff; border-radius: 10px; padding: 14px 18px;
+  min-width: 260px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  border-left: 5px solid var(--flame);
+  animation: slideIn 0.25s ease;
+}
+.toast strong { color: var(--gold); }
+@keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
